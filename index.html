@@ -1340,6 +1340,13 @@ html body .st[data-open]{min-height:122px!important;display:flex;flex-direction:
 #gate .gerr{color:#B3261E;font-weight:700;min-height:1.3em;margin:12px 0 0;font-size:14.5px;line-height:1.4}
 #gate .ghelp{font-size:14px;color:#5b6b67;margin-top:16px;line-height:1.45}
 #gate .ghelp a{color:#D9600F;font-weight:700}
+#onb.onb:not([hidden])::before,#onb.onb:not([hidden])::after{content:"";flex:1 1 0;min-height:0}
+#onb .onb-in{flex:0 0 auto!important}
+#onb .onb-in .os.on{margin-top:18px!important;margin-bottom:0!important}
+#onb .obtns{margin-top:28px!important;padding-top:0!important;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#onb:has(.os[data-s="2"].on) .ohero,#onb:has(.os[data-s="3"].on) .ohero{width:min(calc(min(100vw,520px) - 28px),calc(max(110px,min(24vh,100dvh - 660px)) * 4 / 3))!important}
+#onb .os[data-s="2"] .ohow li{padding-top:10px!important;padding-bottom:10px!important}
+#onb .os[data-s="2"] .ocrise,#onb .os[data-s="2"] .opriv{padding:10px 14px!important;font-size:14.5px}
 </style>
 </head>
 <body>
