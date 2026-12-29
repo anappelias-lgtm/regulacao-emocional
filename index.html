@@ -3003,7 +3003,7 @@ wk.addEventListener('click',e=>{if(e.target.closest('[data-today]')){if(window._
     }
     g.querySelector('#gmsg').textContent=msg||'Para entrar, digite o código de acesso que a Ana te enviou.';
     g.hidden=false;document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';
-    setTimeout(function(){var i=g.querySelector('#gcode');if(i)i.focus()},150);
+    try{history.scrollRestoration='manual'}catch(_){}window.scrollTo(0,0);
   }
   function hide(){if(g){g.hidden=true;g.remove();g=null}document.documentElement.style.overflow='';var o=document.querySelector('#onb');document.body.style.overflow=(o&&!o.hidden)?'hidden':''}
   var acc=LS('acc');
