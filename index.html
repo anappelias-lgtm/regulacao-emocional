@@ -1416,6 +1416,8 @@ html body #nlcard .nlig{margin-top:8px!important}
 html body #edback{display:none!important}
 
 input[type=date]{text-align:left!important}input[type=date]::-webkit-date-and-time-value{text-align:left!important}
+
+#gate .gsteps{text-align:left;margin:14px 0 6px;padding-left:22px;font-size:16px;line-height:1.45}#gate .gsteps li{margin:8px 0}#gate .gin[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -3004,6 +3006,8 @@ wk.addEventListener('click',e=>{if(e.target.closest('[data-today]')){if(window._
       g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-labelledby','gtt');
       g.innerHTML='<div class="gin"><img src="mascote/e-calma-sq.webp?v=1" alt=""><h1 id="gtt">Cora Space</h1><p class="gsub">Regulação emocional de bolso</p><p class="gmsg" id="gmsg"></p><label for="gcode">Código de acesso</label><input id="gcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: ANA-7K2P"><button type="button" id="gbtn" class="gbtn">Entrar</button><p class="gerr" id="gerr" role="alert"></p><p class="ghelp">Não tem um código? Fale com a Ana pelo WhatsApp: <a href="https://wa.me/5562996335258" target="_blank" rel="noopener">(62) 99633-5258</a></p></div>';
       document.body.appendChild(g);
+      var iosWeb=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+      if(iosWeb){var gi=document.createElement('div');gi.className='gin';gi.id='ginst';gi.innerHTML='<img src="mascote/e-calma-sq.webp?v=1" alt=""><h1>Primeiro, coloque a Cora na sua tela</h1><ol class="gsteps"><li>Toque em <b>Compartilhar</b> (o quadradinho com a seta para cima, na barra do Safari).</li><li>Toque em <b>Adicionar à Tela de Início</b> e depois em <b>Adicionar</b>.</li><li>Abra o app pelo <b>ícone da Cora</b> e digite o seu código lá.</li></ol><p class="ghelp">Digite o código só no app da tela de início. Se digitar aqui no Safari, ele fica preso no Safari.</p><p class="ghelp"><a href="#" id="gskip">Prefiro usar pelo Safari mesmo</a></p>';var gin0=g.querySelector('.gin');gin0.hidden=true;g.appendChild(gi);gi.querySelector('#gskip').onclick=function(e){e.preventDefault();gi.remove();gin0.hidden=false}}
       var inp=g.querySelector('#gcode'),btn=g.querySelector('#gbtn'),err=g.querySelector('#gerr');
       function go(){
         var code=inp.value.trim().toUpperCase();err.textContent='';
