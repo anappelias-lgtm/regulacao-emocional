@@ -1412,6 +1412,8 @@ html body .fpsi{width:40px!important;height:40px!important}html body .fpsi svg{w
 html body .nlbtn{display:inline-block!important;font-size:17px!important;padding:14px 40px!important;min-width:64%;box-shadow:0 4px 0 #A9480B!important;transform:translateY(0);transition:transform .08s,box-shadow .08s}html body .nlbtn span{font-size:1.3em;line-height:0;margin-left:4px;position:relative;top:1px}html body .nlbtn:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #A9480B!important}
 
 html body #nlcard .nlig{margin-top:8px!important}
+
+html body #edback{display:none!important}
 </style>
 </head>
 <body>
@@ -3022,6 +3024,8 @@ wk.addEventListener('click',e=>{if(e.target.closest('[data-today]')){if(window._
 b.onclick=()=>{const f=b.closest('form')||document;const bad=[...document.querySelectorAll('.pwarn')].some(w=>!w.hidden&&w.textContent.trim());
 ['n1','d1','t1','n2','d2','t2','n3','d3','t3'].forEach(n=>{const e=f.querySelector('[name="'+n+'"]');if(e){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
 m.textContent=bad?'Confira os números marcados em vermelho.':'✓ Contatos salvos';m.classList.toggle('bad',bad);m.hidden=false;clearTimeout(t);t=setTimeout(()=>{m.hidden=true},3500)}})();
+
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#v-emocoes [data-vback]');if(!b)return;var d=document.getElementById('edback');if(d&&d.offsetParent!==null||d&&document.getElementById('v-emocoes').contains(d)){e.preventDefault();e.stopImmediatePropagation();d.click();scrollTo(0,0)}},true);
 </script>
 </body>
 </html>
