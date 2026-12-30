@@ -1420,6 +1420,8 @@ input[type=date]{text-align:left!important}input[type=date]::-webkit-date-and-ti
 #gate .gsteps{text-align:left;margin:14px 0 6px;padding-left:22px;font-size:16px;line-height:1.45}#gate .gsteps li{margin:8px 0}#gate .gin[hidden]{display:none!important}
 
 html body nav{grid-template-columns:.9fr .9fr auto 1.25fr 1.25fr!important;padding-left:8px!important;padding-right:8px!important;overflow:visible!important}html body nav a{white-space:nowrap;min-width:0;overflow:visible;-webkit-text-size-adjust:100%;font-size:11px!important;margin:5px 1px!important;padding:10px 2px!important;letter-spacing:-.1px}
+
+html body .fpsi{left:auto!important;right:max(16px,calc(50vw - 372px))!important;bottom:calc(92px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -2876,7 +2878,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-crbreath]")){e.
 /* registra cada vez que o Modo crise é aberto (no máximo 1 a cada 30 min) */
 (function(){const log=()=>{if(location.hash!=='#crise')return;try{const a=JSON.parse(localStorage.getItem('regem_crlog')||'[]'),n=Date.now();if(!a.length||n-a[a.length-1]>18e5){a.push(n);localStorage.setItem('regem_crlog',JSON.stringify(a.slice(-500)))}}catch(e){}};window.addEventListener('hashchange',log);setTimeout(log,800)})();
 
-(function(){const b=document.getElementById('fpsi');if(!b)return;let t;const show=()=>{b.classList.add('peek');clearTimeout(t);t=setTimeout(()=>b.classList.remove('peek'),1200)};
+(function(){const b=document.getElementById('fpsi');if(!b)return;let t;const show=()=>{const _r=b.getBoundingClientRect();b.classList.toggle('rside',_r.left+_r.width/2>innerWidth/2);b.classList.add('peek');clearTimeout(t);t=setTimeout(()=>b.classList.remove('peek'),1200)};
  b.addEventListener('touchstart',show,{passive:true})})();
 
 (function(){const SG=[["body","No corpo",["Aperto no peito","Coração acelerado","Respiração curta","Mandíbula travada","Tensão nos ombros","Calor no rosto","Nó na garganta","Mãos tremendo ou suando","Dor de barriga ou enjoo","Cansaço de repente"]],["thought","Nos pensamentos",["Pensamentos acelerados","Ficar remoendo a mesma coisa","\u201cNão vou dar conta\u201d","\u201cTudo vai dar errado\u201d","\u201cNinguém se importa comigo\u201d","Mente em branco","Vontade de sumir"]],["walk","No comportamento",["Falar alto ou gritar","Chorar","Me isolar","Responder de forma ríspida","Bater porta ou jogar coisas","Ficar no celular sem parar","Comer demais ou de menos","Procrastinar","Travar e não conseguir fazer nada"]]];
@@ -2899,7 +2901,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-crbreath]")){e.
  const place=(x,y)=>{const [w,h]=sz(),W=innerWidth,H=innerHeight,nb=(document.querySelector('nav')||{}).offsetHeight||80;x=Math.max(8,Math.min(W-w-8,x));y=Math.max(8,Math.min(H-h-nb-8,y));b.style.setProperty('left',x+'px','important');b.style.setProperty('top',y+'px','important');b.style.setProperty('bottom','auto','important');return[x,y]};
  const side=()=>{const r=b.getBoundingClientRect();b.classList.toggle('rside',r.left+r.width/2>innerWidth/2)};let pos=null;try{localStorage.removeItem(K)}catch(e){}
  const restore=()=>{if(pos)place(pos[0]*innerWidth,pos[1]*innerHeight);side()};
- restore();addEventListener('resize',restore);
+ restore();setTimeout(side,300);addEventListener('load',side);addEventListener('resize',restore);
  b.style.touchAction='none';b.setAttribute('draggable','false');b.addEventListener('dragstart',e=>e.preventDefault());b.querySelectorAll('img,svg').forEach(x=>{x.setAttribute('draggable','false')});
  b.addEventListener('pointerdown',e=>{if(e.button>0)return;if(e.pointerType==='mouse')e.preventDefault();down=true;moved=false;sx=e.clientX;sy=e.clientY;const r=b.getBoundingClientRect();ox=r.left;oy=r.top;try{b.setPointerCapture(e.pointerId)}catch(_){}});
  document.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;b.classList.add('dragging');b.classList.remove('peek');place(ox+dx,oy+dy)});
